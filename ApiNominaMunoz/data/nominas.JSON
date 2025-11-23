@@ -1,0 +1,41 @@
+[ {
+  "empleadoDTO" : {
+    "id_p" : 1,
+    "nombres" : "Juan",
+    "apellidos" : "Pérez",
+    "salario_b" : 2000000.0,
+    "cargo" : "Auxiliar"
+  },
+  "mes" : "Octubre-2025",
+  "dias_t" : 30
+}, {
+  "empleadoDTO" : {
+    "id_p" : 2,
+    "nombres" : "María",
+    "apellidos" : "Gómez",
+    "salario_b" : 1200000.0,
+    "cargo" : "Administrativa"
+  },
+  "mes" : "Octubre-2025",
+  "dias_t" : 20
+}, {
+  "empleadoDTO" : {
+    "id_p" : 3,
+    "nombres" : "miguel",
+    "apellidos" : "perez",
+    "salario_b" : 2000000.0,
+    "cargo" : "Auxiliar"
+  },
+  "mes" : "Octubre-2025",
+  "dias_t" : 30
+}, {
+  "empleadoDTO" : {
+    "id_p" : 10,
+    "nombres" : "Andrés",
+    "apellidos" : "Martínez",
+    "salario_b" : 2000000.0,
+    "cargo" : "Ingeniero"
+  },
+  "mes" : "Noviembre",
+  "dias_t" : 30
+} ]

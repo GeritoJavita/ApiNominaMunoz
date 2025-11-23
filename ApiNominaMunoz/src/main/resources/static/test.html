@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pruebas API Nómina</title>
+  <style>
+    body{font-family:Segoe UI, Arial, sans-serif;margin:20px}
+    table{border-collapse:collapse;width:100%;margin-top:12px}
+    th,td{border:1px solid #ccc;padding:6px;text-align:left}
+    button{padding:6px 10px;margin:4px}
+    pre{background:#f6f6f6;padding:10px;border:1px solid #ddd}
+  </style>
+</head>
+<body>
+  <h1>Pruebas API Nómina</h1>
+  <p>Esta página consulta los endpoints `/nomina` y permite abrir los detalles HTML.</p>
+
+  <div>
+    <button id="btn-refresh">Listar nóminas (JSON)</button>
+    <button id="btn-prueba">Probar endpoint /prueba</button>
+  </div>
+
+  <h2>Resultado /prueba</h2>
+  <div id="prueba-result">(aún sin probar)</div>
+
+  <h2>Listado /nomina</h2>
+  <div id="list-result">Presione "Listar nóminas" para cargar.</div>
+
+  <h2>JSON crudo</h2>
+  <pre id="raw-json">[]</pre>
+
+  <script>
+    const btn = document.getElementById('btn-refresh');
+    const pre = document.getElementById('raw-json');
+    const listDiv = document.getElementById('list-result');
+    const btnPr = document.getElementById('btn-prueba');
+    const pruebaRes = document.getElementById('prueba-result');
+
+    async function fetchNominas(){
+      try{
+        const r = await fetch('/nomina');
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        const json = await r.json();
+        pre.textContent = JSON.stringify(json, null, 2);
+        if(json.length === 0){
+          listDiv.innerHTML = '<p>No hay nóminas (lista vacía).</p>';
+          return;
+        }
+        const table = document.createElement('table');
+        const thead = document.createElement('thead');
+        thead.innerHTML = '<tr><th>#</th><th>Empleado</th><th>Mes</th><th>Acciones</th></tr>';
+        table.appendChild(thead);
+        const tbody = document.createElement('tbody');
+        json.forEach((n,i)=>{
+          const tr = document.createElement('tr');
+          const name = (n.empleadoDTO && (n.empleadoDTO.nombres + ' ' + n.empleadoDTO.apellidos)) || '—';
+          tr.innerHTML = `<td>${i}</td><td>${name}</td><td>${n.mes || '—'}</td><td></td>`;
+          const btnView = document.createElement('button');
+          btnView.textContent = 'Ver HTML';
+          btnView.onclick = ()=> window.open('/htmlnomina/' + i, '_blank');
+          tr.children[3].appendChild(btnView);
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        listDiv.innerHTML = '';
+        listDiv.appendChild(table);
+      }catch(err){
+        listDiv.innerHTML = '<p style="color:red">Error al obtener nóminas: '+err+'</p>';
+        pre.textContent = 'Error: '+err;
+      }
+    }
+
+    btn.addEventListener('click', fetchNominas);
+
+    btnPr.addEventListener('click', async ()=>{
+      try{
+        const r = await fetch('/prueba');
+        const t = await r.text();
+        pruebaRes.textContent = t;
+      }catch(err){
+        pruebaRes.textContent = 'Error: '+err;
+      }
+    });
+  </script>
+</body>
+</html>
